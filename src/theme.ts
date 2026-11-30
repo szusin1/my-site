@@ -13,7 +13,7 @@
  * One word from: "regatta" | "dune" | "orchard" | "noir"
  * (Or invent your own: copy a palette below, change the colors, name it.)
  */
-export const paletteChoice = "regatta";
+export const paletteChoice = "blush";
 
 /** ── 2. Pick your font pairing ─────────────────────────────────────────
  * One word from: "editorial" | "geometric" | "classic"
@@ -27,7 +27,7 @@ export const fontChoice = "editorial";
  * Set to any CSS color (e.g. "#c2410c" or "rebeccapurple") to replace the
  * palette's accent with your own. Leave as null to use the palette's.
  */
-export const accentOverride: string | null = null;
+export const accentOverride: string | null = "#db2777";
 
 // ───────────────────────────────────────────────────────────────────────
 // The palettes. Each is a complete, coherent scheme with accessible
@@ -91,6 +91,15 @@ export const PALETTES: Record<string, Palette> = {
     line: "#2c2c31",
     accent: "#e8b04b",
     accentInk: "#1a1508",
+  },
+  blush: {
+    paper: "#fdf5f8",
+    surface: "#ffffff",
+    ink: "#3b1f2b",
+    muted: "#8a5a6e",
+    line: "#f0d4df",
+    accent: "#db2777",
+    accentInk: "#ffffff",
   },
 };
 
