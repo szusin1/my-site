@@ -41,14 +41,27 @@ function stratifiedEffect(rows: Row[]): number {
   return weighted / rows.length;
 }
 
-// TODO(yours): Step 4c of the build guide. Return "fork", "pipe",
-// "collider", or "direct", using the two facts about Z and the two
-// effects. The guide's rule table and worked example show how.
+// Step 4c: classify from domain facts about Z plus whether each effect
+// clears the VISIBLE threshold.
 function classifyStructure(
   facts: { zTiming: "before-x" | "after-x"; zInfluencesX: boolean },
   naive: number,
   stratified: number
 ): Structure | null {
+  const naiveVisible = Math.abs(naive) >= VISIBLE;
+  const stratVisible = Math.abs(stratified) >= VISIBLE;
+
+  // Z before X and steered the choice → common cause (fork).
+  if (facts.zTiming === "before-x" && facts.zInfluencesX) return "fork";
+  // Z before X but did not steer it → bystander (direct).
+  if (facts.zTiming === "before-x" && !facts.zInfluencesX) return "direct";
+
+  // Z after X: pipe vs collider from the two effects.
+  // Pipe (mediator): overall gap, disappears within Z.
+  if (facts.zTiming === "after-x" && naiveVisible && !stratVisible) return "pipe";
+  // Collider (common effect): no overall gap, gap only within Z.
+  if (facts.zTiming === "after-x" && !naiveVisible && stratVisible) return "collider";
+
   return null;
 }
 
