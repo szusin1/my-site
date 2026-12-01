@@ -16,12 +16,13 @@
 export const paletteChoice = "blush";
 
 /** ── 2. Pick your font pairing ─────────────────────────────────────────
- * One word from: "editorial" | "geometric" | "classic"
+ * One word from: "editorial" | "geometric" | "classic" | "soft"
  *   editorial — expressive serif headings, clean body (magazine feel)
  *   geometric — modern grotesk headings (tech/startup feel)
  *   classic   — high-contrast serif headings (timeless feel)
+ *   soft      — rounded Nunito headings (cute / friendly)
  */
-export const fontChoice = "editorial";
+export const fontChoice = "soft";
 
 /** ── 3. (Optional) Override the accent ─────────────────────────────────
  * Set to any CSS color (e.g. "#c2410c" or "rebeccapurple") to replace the
@@ -108,6 +109,7 @@ export const FONT_PAIRINGS: Record<string, { heading: string; body: string }> = 
   editorial: { heading: "var(--font-fraunces)", body: "var(--font-inter)" },
   geometric: { heading: "var(--font-space-grotesk)", body: "var(--font-inter)" },
   classic: { heading: "var(--font-lora)", body: "var(--font-inter)" },
+  soft: { heading: "var(--font-nunito)", body: "var(--font-inter)" },
 };
 
 /** The resolved theme the layout applies. You don't need to edit below. */
