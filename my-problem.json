@@ -1,0 +1,235 @@
+{
+  "probeId": "yours",
+  "type": "capstone-decision",
+  "domain": "pricing",
+  "yours": true,
+  "scenario": {
+    "narrative": "A software company will charge new subscribers one of two monthly prices next month (30 days): $15 or $21. It tried both prices on past days and counted the signups each day. Each signup earns the price minus $6, the cost of serving that subscriber for the month. The product team needs at least $11,700 profit from next month's signups. They can accept falling short 1 month in 10, but not more often. Which price should they charge?",
+    "params": {
+      "reader": "the product team",
+      "unit": "dollars of profit",
+      "item": "monthly subscription",
+      "unitCost": 6,
+      "periodName": "month",
+      "periodLength": 30,
+      "periodUnit": "days",
+      "runs": 10000
+    },
+    "decisionRule": "Run the recipe 10,000 times; each run is one possible month. In each run, draw every node once, in order, and work out both options' results. For each option report the typical result (the middle of the runs), the likely range (from the 5% point to the 95% point of the runs), and the chance of falling short (the share of runs below 11,700 dollars of profit). Recommend the option with the higher typical result among the options whose chance of falling short is at most 0.1. Also report how often the recommended option's result is higher than the other's in the same run."
+  },
+  "history": [
+    {
+      "price": 15,
+      "signups": 39
+    },
+    {
+      "price": 15,
+      "signups": 53
+    },
+    {
+      "price": 15,
+      "signups": 46
+    },
+    {
+      "price": 15,
+      "signups": 38
+    },
+    {
+      "price": 15,
+      "signups": 54
+    },
+    {
+      "price": 21,
+      "signups": 26
+    },
+    {
+      "price": 21,
+      "signups": 40
+    },
+    {
+      "price": 15,
+      "signups": 53
+    },
+    {
+      "price": 15,
+      "signups": 45
+    },
+    {
+      "price": 15,
+      "signups": 38
+    },
+    {
+      "price": 15,
+      "signups": 56
+    },
+    {
+      "price": 15,
+      "signups": 51
+    },
+    {
+      "price": 15,
+      "signups": 40
+    },
+    {
+      "price": 15,
+      "signups": 36
+    },
+    {
+      "price": 15,
+      "signups": 51
+    },
+    {
+      "price": 15,
+      "signups": 58
+    },
+    {
+      "price": 21,
+      "signups": 48
+    },
+    {
+      "price": 15,
+      "signups": 52
+    },
+    {
+      "price": 15,
+      "signups": 42
+    },
+    {
+      "price": 15,
+      "signups": 45
+    },
+    {
+      "price": 15,
+      "signups": 50
+    },
+    {
+      "price": 15,
+      "signups": 54
+    },
+    {
+      "price": 15,
+      "signups": 47
+    },
+    {
+      "price": 21,
+      "signups": 25
+    },
+    {
+      "price": 15,
+      "signups": 46
+    },
+    {
+      "price": 21,
+      "signups": 15
+    },
+    {
+      "price": 21,
+      "signups": 18
+    },
+    {
+      "price": 15,
+      "signups": 46
+    },
+    {
+      "price": 15,
+      "signups": 47
+    },
+    {
+      "price": 21,
+      "signups": 31
+    }
+  ],
+  "candidates": [
+    {
+      "id": "price-15",
+      "label": "$15 a month"
+    },
+    {
+      "id": "price-21",
+      "label": "$21 a month"
+    }
+  ],
+  "limit": {
+    "atLeast": 11700,
+    "maxChance": 0.1,
+    "plain": "The product team needs at least $11,700 profit from next month's signups. They can accept falling short 1 month in 10."
+  },
+  "dag": {
+    "nodes": [
+      {
+        "id": "avg-signups-15",
+        "plain": "Average signups per day at $15 a month. Based on 23 past days at this price; more days would narrow it.",
+        "repeat": "once",
+        "draw": {
+          "type": "normal",
+          "mean": 47.3,
+          "sd": 1.31
+        },
+        "basedOn": 23
+      },
+      {
+        "id": "signups-15",
+        "plain": "Signups on one day at $15 a month. Each day varies around the average.",
+        "repeat": "daily",
+        "draw": {
+          "type": "normal",
+          "mean": "avg-signups-15",
+          "sd": 6.3
+        }
+      },
+      {
+        "id": "profit-price-15",
+        "plain": "Profit from next month's signups if the price is $15 a month.",
+        "repeat": "result",
+        "option": "price-15",
+        "compute": "(15 − 6) × sum over the 30 days of signups-15"
+      },
+      {
+        "id": "avg-signups-21",
+        "plain": "Average signups per day at $21 a month. Based on 7 past days at this price; more days would narrow it.",
+        "repeat": "once",
+        "draw": {
+          "type": "normal",
+          "mean": 29,
+          "sd": 4.42
+        },
+        "basedOn": 7
+      },
+      {
+        "id": "signups-21",
+        "plain": "Signups on one day at $21 a month. Each day varies around the average.",
+        "repeat": "daily",
+        "draw": {
+          "type": "normal",
+          "mean": "avg-signups-21",
+          "sd": 11.7
+        }
+      },
+      {
+        "id": "profit-price-21",
+        "plain": "Profit from next month's signups if the price is $21 a month.",
+        "repeat": "result",
+        "option": "price-21",
+        "compute": "(21 − 6) × sum over the 30 days of signups-21"
+      }
+    ],
+    "edges": [
+      [
+        "avg-signups-15",
+        "signups-15"
+      ],
+      [
+        "signups-15",
+        "profit-price-15"
+      ],
+      [
+        "avg-signups-21",
+        "signups-21"
+      ],
+      [
+        "signups-21",
+        "profit-price-21"
+      ]
+    ]
+  }
+}
